@@ -5,6 +5,7 @@ class Api::v1::BrandsController < ApplicationRecord
 
   # return products for a brand
   def products
-    Brand.include(:products).where(id: params[:id])
+    @brand_products = Brand.include(:products).where(id: params[:id])
+    render json: { brand_products: @brand_products }, status: :ok
   end
 end
